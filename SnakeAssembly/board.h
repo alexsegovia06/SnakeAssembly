@@ -1,6 +1,6 @@
 #pragma once
-const int BOARD_WIDTH = 20;
-const int BOARD_HEIGHT = 10;
+const int BOARD_WIDTH = 40;
+const int BOARD_HEIGHT = 25;
 
 const int CELL_WIDTH = 2;
 

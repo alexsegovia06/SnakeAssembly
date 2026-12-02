@@ -22,9 +22,13 @@ int main() {
 
     while (play) {
         bool running = true;
+		system("cls");
         int movementDelay = chooseDifficulty();
 
-        initSnake(s, 10, 5, 3);
+        const int initialSnakeLength = 3;
+        const int startX = BOARD_WIDTH / 2 + initialSnakeLength / 2;
+        const int startY = BOARD_HEIGHT / 2;
+        initSnake(s, startX, startY, initialSnakeLength);
         placeFood(s);
         resetDirection();
         int score = 0;
@@ -44,12 +48,12 @@ int main() {
 
             if (newDir == STOP) {
                 running = false;
-                gotoXY(0, computeBorderLength() - 10);
+                gotoXY(0, BOARD_HEIGHT + 3);
                 std::cout << clearLine;
                 continue;
             }
 
-            gotoXY(0, computeBorderLength() - 10);
+            gotoXY(0, BOARD_HEIGHT + 3);
             std::cout << clearLine;
 
             s.dir = newDir;
